@@ -1,0 +1,116 @@
+/* index.css
+   Global styles + the Nivesh color palette, exposed as CSS variables so
+   every component can reference `var(--nv-*)` instead of hardcoded hex. */
+
+.about-creator-card {
+  overflow: hidden;
+}
+
+.creator-photo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--nv-brown);
+  box-shadow: 0 8px 20px rgba(47, 111, 237, 0.18);
+  flex-shrink: 0;
+}
+
+:root {
+  --nv-cream: #eaf2fb;   /* app background */
+  --nv-tan: #c9dbf0;     /* secondary surfaces / borders */
+  --nv-ivory: #f5f9fd;   /* cards */
+  --nv-beige: #dce8f7;   /* hover / active surfaces */
+  --nv-brown: #2f6fed;   /* accents / primary buttons */
+
+  --nv-text: #1c2b3a;
+  --nv-text-muted: #5c7089;
+  --nv-green: #1e824c;   /* gains */
+  --nv-red: #c0392b;     /* losses */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--nv-cream);
+  color: var(--nv-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+.nv-card {
+  background-color: var(--nv-ivory);
+  border: 1px solid var(--nv-tan);
+  border-radius: 10px;
+}
+
+.nv-btn-primary {
+  background-color: var(--nv-brown);
+  border-color: var(--nv-brown);
+  color: #fff;
+}
+.nv-btn-primary:hover {
+  background-color: #1f57c9;
+  border-color: #1f57c9;
+  color: #fff;
+}
+
+.nv-text-green {
+  color: var(--nv-green);
+}
+.nv-text-red {
+  color: var(--nv-red);
+}
+
+/* ---- Dashboard layout ---- */
+.nv-dashboard {
+  display: flex;
+  min-height: calc(100vh - 56px);
+}
+
+.nv-sidebar {
+  width: 300px;
+  min-width: 300px;
+  background-color: var(--nv-ivory);
+  border-right: 1px solid var(--nv-tan);
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.nv-content {
+  flex: 1;
+  padding: 1.5rem;
+}
+
+.nv-watchlist-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.25rem;
+  border-bottom: 1px solid var(--nv-tan);
+  cursor: default;
+}
+
+.nv-watchlist-item:hover .nv-watchlist-actions {
+  visibility: visible;
+}
+
+.nv-watchlist-actions {
+  visibility: hidden;
+}
+
+.nv-watchlist-actions button {
+  border: none;
+  background: none;
+  margin-left: 6px;
+  color: var(--nv-text-muted);
+}
+.nv-watchlist-actions button:hover {
+  color: var(--nv-text);
+}
